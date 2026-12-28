@@ -6,7 +6,7 @@
 <title>CM Studio · site e cardápio digital com QR para o comércio de bairro de SP</title>
 <meta name="description" content="Site e cardápio digital com QR a partir de R$290. Seu cliente vê pratos, serviços e preços no celular. Você vê a prévia com os dados do seu negócio antes de pagar. São Paulo.">
 <meta property="og:title" content="Site e cardápio digital a partir de R$290 · CM Studio">
-<meta property="og:description" content="Seu cliente vê pratos e preços no celular, na mesa ou no delivery. Você vê a prévia antes de pagar.">
+<meta property="og:description" content="Seu cliente vê o preço no celular, sem precisar perguntar. Você vê a prévia antes de pagar.">
 <meta property="og:image" content="https://miguelcarmonag.github.io/cmstudio/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +73,16 @@ ul.lst li:before{content:"";flex:0 0 10px;height:10px;border-radius:50%;backgrou
 .cta h2{color:var(--off)}.cta p{color:#d8dce6;font-weight:300;font-size:19px;margin:0 0 26px}
 footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pecas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 18px}
+@media(max-width:980px){.pecas{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pecas{grid-template-columns:1fr}}
+.peca{margin:0;background:var(--off);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.peca img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.peca figcaption{padding:18px 20px 22px}
+.peca h3{margin:0 0 6px;font-size:19px}.peca p{margin:0;color:var(--mut);font-size:16px}
+.nota{margin:0 0 30px;color:var(--mut);font-size:15px}
+.sob{display:flex;align-items:center;justify-content:space-between;gap:20px 30px;flex-wrap:wrap}
+.sob p{margin:0;max-width:620px;color:var(--mut)}.sob b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -117,30 +127,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="3d" class="tres"><div class="wrap d3">
-  <div>
-    <p class="eyebrow">Impressão 3D</p>
-    <h2>Peças com a sua marca, feitas sob medida</h2>
-    <p class="lead">Display de mesa, placa, brinde ou aquela peça que quebrou e ninguém vende. Em uma ou duas cores, em poucas unidades. Mande uma foto ou a medida e receba o orçamento.</p>
-    <ul class="lst">
-      <li><div><b>Display de mesa com QR</b><span>O cliente encosta o celular (NFC) ou aponta a câmera, abre o cardápio e pede ao garçom. Na cor da sua marca.</span></div></li>
-      <li><div><b>Placas com o seu logo</b><span>Com o logo em relevo. O cliente encosta ou aponta o celular para avaliar a loja ou abrir o cardápio.</span></div></li>
-      <li><div><b>Brindes com logo</b><span>Chaveiros e porta-cartões com a sua marca. Também o brinde que leva ao seu WhatsApp para pedir delivery.</span></div></li>
-      <li><div><b>Peças sob medida</b><span>Suporte, encaixe ou reposição que não se acha para comprar. Você manda a foto ou a medida.</span></div></li>
-    </ul>
-    <a class="btn" href="https://wa.me/5511963034373?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20CM%20Studio%20e%20quero%20um%20or%C3%A7amento%20de%20impress%C3%A3o%203D." target="_blank" rel="noopener">Mandar foto e pedir orçamento</a>
+<section id="3d" class="tres"><div class="wrap">
+  <p class="eyebrow">Impressão 3D com NFC</p>
+  <h2>O cliente encosta o celular e abre</h2>
+  <p class="lead">Peças com a sua marca em relevo e uma tag NFC dentro: é só encostar o celular, sem baixar aplicativo. Celular sem NFC? O QR na peça faz o mesmo.</p>
+  <div class="pecas">
+    <figure class="peca"><img src="img/nfc-display-mesa.jpg" width="800" height="800" loading="lazy" alt="Display de mesa impresso em 3D preto fosco e off-white com moldura em relevo, ícone NFC e QR code sobre mesa de restaurante">
+      <figcaption><h3>Display de mesa</h3><p>Abre o cardápio. O cliente vê pratos e preços e pede ao garçom.</p></figcaption></figure>
+    <figure class="peca"><img src="img/nfc-placa-balcao.jpg" width="800" height="800" loading="lazy" alt="Placa de avaliação creme fosca com base preta, cinco estrelas douradas em relevo, ícone NFC e QR code sobre balcão de padaria">
+      <figcaption><h3>Placa de avaliação</h3><p>Fica no balcão e abre a página para avaliar o seu negócio.</p></figcaption></figure>
+    <figure class="peca"><img src="img/nfc-display-agenda.jpg" width="800" height="800" loading="lazy" alt="Display de agendamento em arco verde-oliva fosco com moldura e letras douradas, ícone NFC e QR code sobre bancada de barbearia">
+      <figcaption><h3>Display de agendamento</h3><p>Para barbearia, estúdio ou clínica: o cliente já marca o próximo horário.</p></figcaption></figure>
+    <figure class="peca"><img src="img/nfc-chaveiro.jpg" width="800" height="800" loading="lazy" alt="Chaveiros de delivery impressos em 3D azul-escuro com detalhes laranja e off-white, frente com ícone NFC e verso com QR code">
+      <figcaption><h3>Chaveiro de delivery</h3><p>Brinde que vai para casa com o cliente e abre o seu WhatsApp para pedir.</p></figcaption></figure>
   </div>
-  <div class="layers" aria-hidden="true"><svg viewBox="0 0 300 300">
-    <g fill="none" stroke-linecap="round">
-      <path d="M60 210 L150 250 L240 210" stroke="#13233F" stroke-width="10"/>
-      <path d="M60 185 L150 225 L240 185" stroke="#13233F" stroke-width="10" opacity=".8"/>
-      <path d="M60 160 L150 200 L240 160" stroke="#13233F" stroke-width="10" opacity=".6"/>
-      <path d="M60 135 L150 175 L240 135" stroke="#13233F" stroke-width="10" opacity=".4"/>
-      <path d="M60 110 L150 150 L240 110 L150 70 Z" stroke="#13233F" stroke-width="10" stroke-linejoin="round" opacity=".25"/>
-      <path d="M150 30 V58" stroke="#FF7A3D" stroke-width="10"/>
-    </g>
-    <circle cx="150" cy="66" r="9" fill="#FF7A3D"/>
-  </svg></div>
+  <p class="nota">Modelos ilustrativos, feitos no computador com marcas fictícias. Cor e acabamento podem variar na impressão.</p>
+  <div class="sob"><p><b>Também fazemos sob medida:</b> suporte, encaixe ou aquela peça que quebrou e ninguém vende. Em uma ou duas cores, em poucas unidades. Mande uma foto ou a medida e receba o orçamento.</p>
+    <a class="btn" href="https://wa.me/5511963034373?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20CM%20Studio%20e%20quero%20um%20or%C3%A7amento%20de%20impress%C3%A3o%203D." target="_blank" rel="noopener">Quero um orçamento da minha peça</a></div>
 </div></section>
 
 <section id="como"><div class="wrap">
