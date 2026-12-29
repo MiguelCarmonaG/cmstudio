@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo de pedido | Alvéolo</title>
+<meta name="description" content="Escolha, envie o pedido e retire no balcão.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f2ee">
+<link rel="icon" href="../img/icon.png" type="image/png">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f3f2ee;color:#151412;font:400 16px/1.4 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding-inline:20px}
+h1,h2,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}
+h1,h2{font-family:"Instrument Serif",Georgia,serif}
+.marca{font-size:17px;font-weight:500;padding-top:16px}
+h1{font-size:clamp(56px,19vw,106px);line-height:.95;letter-spacing:-.045em;margin:4px 0 20px -3px}
+li{display:grid;grid-template-columns:104px 1fr auto;gap:0 16px;align-items:center;padding:12px 0;border-top:1px solid #d3d0c7}
+li img{display:block;width:104px;height:104px;object-fit:cover;border-radius:6px}
+h2{font-size:30px;line-height:1.02;letter-spacing:-.015em}
+li b{display:block;font-size:20px;font-weight:600;margin-top:7px;letter-spacing:-.01em}
+.q{display:flex;align-items:center;gap:4px;font-weight:600}.q span{min-width:20px;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.q button{width:44px;height:44px;border-radius:50%;border:1px solid #8d897e;background:none;font-size:24px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
+.q button.mais.on{background:#151412;border-color:#151412;color:#fff}
+:focus-visible{outline:2px solid #151412;outline-offset:3px}
+.barra{position:sticky;bottom:0;background:#f3f2ee;border-top:1px solid #d3d0c7;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px}
+.barra div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.barra small{display:block;font-size:15px;color:#5f5c55}.barra strong{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.bt{height:52px;padding:0 26px;border:0;border-radius:8px;background:#151412;color:#fff;font-weight:600}
+.bt:disabled{background:#d8d5cc;color:#6a675f;cursor:default}
+
+@media(max-width:480px){li{grid-template-columns:84px 1fr auto;gap:4px 12px;grid-template-rows:auto auto}li img{width:84px;height:84px;grid-row:1/3}li>div:first-of-type{display:contents}h2{grid-column:2/4;align-self:end;font-size:27px}li b{grid-column:2;margin:0;align-self:center}.q{grid-column:3;min-height:44px}.barra .bt{padding:0 18px}}
+.fim{padding-block:18vh 60px}.fim p{font-size:19px;color:#5f5c55;margin-bottom:28px;max-width:22em}
+.fim .bt{display:inline-block}
+</style>
+</head>
+<body>
+<main>
+  <div class="w" id="loja">
+    <p class="marca">Alvéolo</p>
+    <h1>Seu pedido</h1>
+    <ul id="lista"></ul>
+  </div>
+  <div class="w fim" id="fim" hidden>
+    <h1 tabindex="-1">Pedido enviado</h1>
+    <p id="resumo"></p>
+    <button class="bt" type="button" id="novo">Fazer outro pedido</button>
+  </div>
+</main>
+<div class="barra" id="barra"><div class="w"><span aria-live="polite"><small id="itens">Retirada no balcão</small><strong id="total">R$ 0</strong></span><button class="bt" type="button" id="enviar" disabled>Enviar pedido</button></div></div>
+<script>
+(function(){
+var P=[['Pão da casa',28,'pao'],['Croissant',14,'croissant'],['Pão de centeio',32,'centeio'],['Cappuccino',15,'cafe'],['Bolo de cenoura',16,'bolo'],['Cookie',12,'cookie']],q=P.map(function(){return 0}),$=function(i){return document.getElementById(i)},L=[];
+if(location.hash==='#exemplo'){q[0]=1;q[1]=2}
+P.forEach(function(p,i){var li=document.createElement('li');li.innerHTML='<img src="'+p[2]+'.webp" width="104" height="104" alt=""><div><h2>'+p[0]+'</h2><b>R$ '+p[1]+'</b></div><div class="q"><button type="button" class="menos" aria-label="Tirar '+p[0]+'">−</button><span></span><button type="button" class="mais" aria-label="Pôr '+p[0]+'">+</button></div>';
+  $('lista').appendChild(li);L.push(li);li.querySelector('.mais').onclick=function(){q[i]=Math.min(20,q[i]+1);pinta()};li.querySelector('.menos').onclick=function(){q[i]--;pinta();if(!q[i])li.querySelector('.mais').focus()}});
+function soma(){return q.reduce(function(s,n,i){return s+n*P[i][1]},0)}
+function pinta(){var n=q.reduce(function(a,b){return a+b},0);L.forEach(function(li,i){var v=q[i]>0;li.querySelector('.menos').hidden=!v;li.querySelector('span').hidden=!v;li.querySelector('span').textContent=q[i];li.querySelector('.mais').classList.toggle('on',v)});
+  $('total').textContent='R$ '+soma();$('itens').textContent=n?n+(n===1?' item':' itens'):'Retirada no balcão';$('enviar').disabled=!n}
+$('enviar').onclick=function(){$('resumo').textContent=P.map(function(p,i){return q[i]?q[i]+' '+p[0]:''}).filter(Boolean).join(', ')+'. Total de R$ '+soma()+'. Retire no balcão.';$('loja').hidden=$('barra').hidden=true;$('fim').hidden=false;scrollTo(0,0);$('fim').querySelector('h1').focus()};
+$('novo').onclick=function(){q=q.map(function(){return 0});pinta();$('fim').hidden=true;$('loja').hidden=$('barra').hidden=false;scrollTo(0,0);L[0].querySelector('.mais').focus()};
+pinta()})();
+</script>
+</body>
+</html>
