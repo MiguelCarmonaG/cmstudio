@@ -44,6 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="marca">Alvéolo</p>
     <h1>Seu pedido</h1>
     <ul id="lista"></ul>
+    <p style="padding:16px 0 20px;border-top:1px solid #d3d0c7;font-size:15px;color:#5f5c55">Modelo de site da CM Studio. Os pedidos feitos aqui são só para teste.</p>
   </div>
   <div class="w fim" id="fim" hidden>
     <h1 tabindex="-1">Pedido enviado</h1>
@@ -61,7 +62,7 @@ P.forEach(function(p,i){var li=document.createElement('li');li.innerHTML='<img s
 function soma(){return q.reduce(function(s,n,i){return s+n*P[i][1]},0)}
 function pinta(){var n=q.reduce(function(a,b){return a+b},0);L.forEach(function(li,i){var v=q[i]>0;li.querySelector('.menos').hidden=!v;li.querySelector('span').hidden=!v;li.querySelector('span').textContent=q[i];li.querySelector('.mais').classList.toggle('on',v)});
   $('total').textContent='R$ '+soma();$('itens').textContent=n?n+(n===1?' item':' itens'):'Retirada no balcão';$('enviar').disabled=!n}
-$('enviar').onclick=function(){$('resumo').textContent=P.map(function(p,i){return q[i]?q[i]+' '+p[0]:''}).filter(Boolean).join(', ')+'. Total de R$ '+soma()+'. Retire no balcão.';$('loja').hidden=$('barra').hidden=true;$('fim').hidden=false;scrollTo(0,0);$('fim').querySelector('h1').focus()};
+$('enviar').onclick=function(){$('resumo').textContent=P.map(function(p,i){return q[i]?q[i]+' '+p[0]:''}).filter(Boolean).join(', ')+'. Total de R$ '+soma()+'. Modelo da CM Studio, pedido de teste.';$('loja').hidden=$('barra').hidden=true;$('fim').hidden=false;scrollTo(0,0);$('fim').querySelector('h1').focus()};
 $('novo').onclick=function(){q=q.map(function(){return 0});pinta();$('fim').hidden=true;$('loja').hidden=$('barra').hidden=false;scrollTo(0,0);L[0].querySelector('.mais').focus()};
 pinta()})();
 </script>
